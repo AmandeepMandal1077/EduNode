@@ -90,5 +90,5 @@ Both triggers skip keys containing an `hls` path segment to avoid re-triggering 
 ## CI / deploy
 
 - Only backend has CI: `.github/workflows/backend-tests.yml` on PR/push touching `backend/**`, using the same test-docker scripts.
-- `backend-deploy.yml` builds `backend/` on every push to `main` touching `backend/**` and pushes `amandeep1077/edunode-backend:<commit-sha>` to Docker Hub. It does not deploy and is not gated on CI. Frontend, worker, and RAG are deployed manually.
+- `backend-deploy.yml` runs after a green "Backend CI" run on `main`, builds that commit, and pushes `amandeep1077/edunode-backend:<commit-sha>` to Docker Hub. It does not deploy. Frontend, worker, and RAG are deployed manually.
 - `frontend/Dockerfile` runs the Vite dev server, not a production build.

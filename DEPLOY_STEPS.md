@@ -21,10 +21,10 @@ Shared contracts that must stay identical on every provider:
 
 # Backend image releases
 
-`.github/workflows/backend-deploy.yml` builds `backend/Dockerfile` on every push
-to `main` touching `backend/**` and pushes
-`amandeep1077/edunode-backend:<commit-sha>` to Docker Hub. Required repo secrets:
-`DOCKER_USERNAME`, `DOCKER_PASSWORD`.
+`.github/workflows/backend-deploy.yml` runs after a successful **Backend CI**
+run on `main`, builds that commit and pushes
+`amandeep1077/edunode-backend:<commit-sha>` to Docker Hub. It is skipped when
+CI fails. Required repo secrets: `DOCKER_USERNAME`, `DOCKER_PASSWORD`.
 
 On the server, pull the tag and restart:
 

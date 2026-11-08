@@ -1,6 +1,7 @@
 import type { Request, Response } from "express";
 import { asyncHandler } from "../utils/asynchandler.js";
 import { getStorage } from "../storage/index.js";
+import { invalidatePublishedCoursesInCache } from "../cache/courses-cache.js";
 import { Lecture, EUploadStatus } from "../models/lecture.model.js";
 import {
   MediaUpload,
