@@ -1,7 +1,7 @@
 from langchain_core.prompts import ChatPromptTemplate
 from pydantic import BaseModel
 from req_schemas import QueryRequest
-from vectorstore import vector_store
+from vectorstore import vector_store, lecture_filter
 from model import gemini_llm
 from langsmith import traceable
 from debug import debug
@@ -20,12 +20,7 @@ async def query(course_id: str, lecture_id: str, data: QueryRequest):
         search_type="similarity",
         search_kwargs={
             "k": 5,
-            "filter": {
-                "$and": [
-                    {"course_id": course_id},
-                    {"lecture_id": lecture_id},
-                ]
-            }
+            "filter": lecture_filter(course_id, lecture_id),
         }
     )
 

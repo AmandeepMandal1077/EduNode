@@ -50,4 +50,10 @@ lambda/s3-trigger.zip
 __pycache__/
 *.pyc
 *.pyo
-.venv/
+.venv/
+# load-test suite (local only)
+loadtest/
+
+# local docs and editor config
+*.md
+.vscode/

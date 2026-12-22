@@ -41,6 +41,31 @@ else:
     debug("Using Qdrant + Gemini embeddings (production)")
 
 
+def lecture_filter(course_id: str, lecture_id: str):
+    if PYTHON_ENV == "development":
+        return {
+            "$and": [
+                {"course_id": course_id},
+                {"lecture_id": lecture_id},
+            ]
+        }
+
+    from qdrant_client.models import FieldCondition, Filter, MatchValue
+
+    return Filter(
+        must=[
+            FieldCondition(
+                key="metadata.course_id",
+                match=MatchValue(value=course_id),
+            ),
+            FieldCondition(
+                key="metadata.lecture_id",
+                match=MatchValue(value=lecture_id),
+            ),
+        ]
+    )
+
+
 def delete_lecture_vectors(lecture_id: str) -> None:
     """Removes every chunk of a lecture, used when ingestion fails or is cleaned up."""
     if PYTHON_ENV == "development":
