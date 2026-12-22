@@ -194,6 +194,7 @@
     margin: 0;
     font-size: 15px;
     line-height: 1.6;
+    overflow-x: clip;
     transition: background-color 0.2s ease, color 0.2s ease;
   }
   #root {

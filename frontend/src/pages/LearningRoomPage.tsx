@@ -35,7 +35,7 @@ export function LearningRoomPage() {
 
   if (loading) {
     return (
-      <div className="h-screen bg-background flex items-center justify-center">
+      <div className="h-dvh bg-background flex items-center justify-center">
         <Loader2 className="w-8 h-8 text-foreground animate-spin" />
       </div>
     );
@@ -43,7 +43,7 @@ export function LearningRoomPage() {
 
   if (!course || !currentLecture || !courseId) {
     return (
-      <div className="h-screen bg-background flex flex-col items-center justify-center gap-4 text-foreground p-4">
+      <div className="h-dvh bg-background flex flex-col items-center justify-center gap-4 text-foreground p-4">
         <p className="font-heading font-black text-xl">Lecture not found.</p>
         <Button onClick={() => navigate("/my-courses")} variant="neutral" className="font-heading font-bold">
           Back to My Courses
@@ -53,7 +53,7 @@ export function LearningRoomPage() {
   }
 
   return (
-    <div className="h-screen bg-background text-foreground flex flex-col overflow-hidden">
+    <div className="h-dvh bg-background text-foreground flex flex-col overflow-hidden">
       <LearningRoomTopBar
         course={course}
         currentLecture={currentLecture}
@@ -77,26 +77,27 @@ export function LearningRoomPage() {
 
             <div className="max-w-4xl mx-auto w-full flex-1 flex flex-col flex-shrink-0">
               <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full flex flex-col pb-12">
-                <TabsList className="bg-secondary-background border-2 border-border rounded-base p-1 h-12 shadow-[2px_2px_0px_0px_#000] w-full justify-start shrink-0">
+                <TabsList className="bg-secondary-background border-2 border-border rounded-base p-1 h-12 shadow-[2px_2px_0px_0px_#000] w-full justify-start shrink-0 overflow-x-auto">
                   <TabsTrigger
                     value="overview"
-                    className="font-heading font-bold px-4 text-xs sm:text-sm cursor-pointer"
+                    className="font-heading font-bold px-3 sm:px-4 text-xs sm:text-sm cursor-pointer shrink-0"
                   >
-                    <FileText className="w-4 h-4 mr-2" />
+                    <FileText className="hidden sm:block w-4 h-4 mr-2" />
                     Overview
                   </TabsTrigger>
                   <TabsTrigger
                     value="qa"
-                    className="font-heading font-bold px-4 text-xs sm:text-sm cursor-pointer"
+                    className="font-heading font-bold px-3 sm:px-4 text-xs sm:text-sm cursor-pointer shrink-0"
                   >
-                    <MessageSquare className="w-4 h-4 mr-2" />
-                    Q&A Discussion
+                    <MessageSquare className="hidden sm:block w-4 h-4 mr-2" />
+                    <span className="sm:hidden">Q&A</span>
+                    <span className="hidden sm:inline">Q&A Discussion</span>
                   </TabsTrigger>
                   <TabsTrigger
                     value="announcements"
-                    className="font-heading font-bold px-4 text-xs sm:text-sm cursor-pointer"
+                    className="font-heading font-bold px-3 sm:px-4 text-xs sm:text-sm cursor-pointer shrink-0"
                   >
-                    <Bell className="w-4 h-4 mr-2" />
+                    <Bell className="hidden sm:block w-4 h-4 mr-2" />
                     Announcements
                   </TabsTrigger>
                 </TabsList>

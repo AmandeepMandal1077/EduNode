@@ -38,7 +38,7 @@ export function LearningRoomTopBar({
         </div>
       </div>
 
-      <div className="flex items-center gap-2 flex-shrink-0">
+      <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
         <ThemeToggle />
 
         <Button
@@ -46,20 +46,22 @@ export function LearningRoomTopBar({
           variant="neutral"
           disabled={!prevLecture}
           onClick={() => prevLecture && navigateTo(prevLecture)}
-          className="font-heading font-bold text-xs h-9 px-3 cursor-pointer"
+          className="font-heading font-bold text-xs h-9 px-2.5 sm:px-3 cursor-pointer"
+          aria-label="Previous lecture"
         >
-          <ChevronLeft className="w-4 h-4 mr-1" />
-          Prev
+          <ChevronLeft className="w-4 h-4 sm:mr-1" />
+          <span className="hidden sm:inline">Prev</span>
         </Button>
         <Button
           size="sm"
           variant="neutral"
           disabled={!nextLecture}
           onClick={() => nextLecture && navigateTo(nextLecture)}
-          className="font-heading font-bold text-xs h-9 px-3 cursor-pointer"
+          className="font-heading font-bold text-xs h-9 px-2.5 sm:px-3 cursor-pointer"
+          aria-label="Next lecture"
         >
-          Next
-          <ChevronRight className="w-4 h-4 ml-1" />
+          <span className="hidden sm:inline">Next</span>
+          <ChevronRight className="w-4 h-4 sm:ml-1" />
         </Button>
 
         <Button

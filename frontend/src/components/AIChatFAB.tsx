@@ -86,7 +86,7 @@ export function AIChatFAB({ courseId, lectureId }: { courseId?: string; lectureI
             exit={{ scale: 0, opacity: 0 }}
             transition={{ type: "spring", stiffness: 300, damping: 20 }}
             onClick={() => setOpen(true)}
-            className="fab-breathe fixed bottom-6 right-6 z-50 w-14 h-14 rounded-base bg-main text-main-foreground border-2 border-border flex items-center justify-center shadow-shadow hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all cursor-pointer"
+            className="fab-breathe fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-14 h-14 rounded-base bg-main text-main-foreground border-2 border-border flex items-center justify-center shadow-shadow hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all cursor-pointer"
             aria-label="Open AI Chat"
             id="ai-chat-fab"
           >
@@ -104,11 +104,7 @@ export function AIChatFAB({ courseId, lectureId }: { courseId?: string; lectureI
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: "100%", opacity: 0 }}
             transition={{ type: "spring", stiffness: 280, damping: 28 }}
-            className="fixed bottom-0 right-0 z-50 flex flex-col shadow-shadow rounded-tl-base rounded-bl-base overflow-hidden border-l-4 border-t-4 border-border bg-background"
-            style={{
-              width: 400,
-              height: "min(640px, 90vh)",
-            }}
+            className="fixed bottom-0 inset-x-0 sm:inset-x-auto sm:right-0 z-50 w-full sm:w-[400px] h-[85dvh] sm:h-[min(640px,90dvh)] flex flex-col shadow-shadow rounded-tl-base sm:rounded-bl-base overflow-hidden border-l-4 border-t-4 border-border bg-background"
           >
             {/* Header */}
             <div className="flex items-center justify-between px-5 py-4 border-b-2 border-border bg-main flex-shrink-0">
@@ -207,7 +203,7 @@ export function AIChatFAB({ courseId, lectureId }: { courseId?: string; lectureI
             </div>
 
             {/* Input Area */}
-            <div className="flex-shrink-0 border-t-2 border-border p-3 bg-secondary-background">
+            <div className="flex-shrink-0 border-t-2 border-border p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:pb-3 bg-secondary-background">
               <div className="flex items-center gap-2">
                 <Input
                   value={input}

@@ -62,12 +62,12 @@ export function Navbar() {
         "sticky top-0 z-40 w-full transition-all duration-300 border-b-4 border-border bg-secondary-background"
       )}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center gap-8">
-        <Link to="/" className="flex items-center gap-2.5 flex-shrink-0">
-          <div className="w-9 h-9 rounded-base bg-main border-2 border-border flex items-center justify-center shadow-[2px_2px_0px_0px_#000]">
-            <GraduationCap className="w-5 h-5 text-main-foreground" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center gap-3 sm:gap-8">
+        <Link to="/" className="flex items-center gap-2 sm:gap-2.5 flex-shrink-0">
+          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-base bg-main border-2 border-border flex items-center justify-center shadow-[2px_2px_0px_0px_#000]">
+            <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5 text-main-foreground" />
           </div>
-          <span className="font-heading font-black text-xl text-foreground tracking-tight">
+          <span className="font-heading font-black text-lg sm:text-xl text-foreground tracking-tight whitespace-nowrap">
             Edu<span className="bg-main px-1 py-0.5 border-2 border-border rounded-base ml-0.5 text-main-foreground shadow-[2px_2px_0px_0px_#000]">Node</span>
           </span>
         </Link>
@@ -91,7 +91,7 @@ export function Navbar() {
 
         <div className="flex-1" />
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-1.5 sm:gap-2.5">
           <ThemeToggle />
 
           {authenticated ? (
@@ -99,7 +99,7 @@ export function Navbar() {
               <div className="relative" ref={menuRef}>
                 <button
                   onClick={() => setUserMenuOpen((o) => !o)}
-                  className="flex items-center gap-2 p-1 rounded-base border-2 border-border bg-background shadow-[2px_2px_0px_0px_#000] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all cursor-pointer"
+                  className="flex items-center gap-1.5 sm:gap-2 p-1 rounded-base border-2 border-border bg-background shadow-[2px_2px_0px_0px_#000] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all cursor-pointer"
                   aria-label="User menu"
                   aria-expanded={userMenuOpen}
                 >
@@ -114,7 +114,7 @@ export function Navbar() {
                   </span>
                   <ChevronDown
                     className={cn(
-                      "w-4 h-4 text-foreground transition-transform mr-1",
+                      "hidden sm:block w-4 h-4 text-foreground transition-transform mr-1",
                       userMenuOpen && "rotate-180"
                     )}
                   />
@@ -163,8 +163,8 @@ export function Navbar() {
               </div>
             </>
           ) : (
-            <>
-              <Button variant="neutral" size="sm" asChild className="hidden sm:inline-flex font-heading font-bold">
+            <div className="hidden sm:flex items-center gap-2.5">
+              <Button variant="neutral" size="sm" asChild className="font-heading font-bold">
                 <Link to="/login">Sign In</Link>
               </Button>
               <Button
@@ -175,7 +175,7 @@ export function Navbar() {
               >
                 <Link to="/register">Get Started</Link>
               </Button>
-            </>
+            </div>
           )}
 
           <button

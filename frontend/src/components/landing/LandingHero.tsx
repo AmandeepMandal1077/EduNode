@@ -11,7 +11,7 @@ export function LandingHero({ navigate }: LandingHeroProps) {
     <section className="relative overflow-hidden hero-gradient pt-16 pb-24 px-4 border-b-4 border-border">
       <div className="relative max-w-6xl mx-auto text-center">
         <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-          <div className="inline-flex items-center gap-2 bg-main text-main-foreground text-xs font-heading font-black px-4 py-2 rounded-base mb-6 border-2 border-border shadow-[3px_3px_0px_0px_#000]">
+          <div className="inline-flex max-w-full flex-wrap items-center justify-center gap-1.5 sm:gap-2 bg-main text-main-foreground text-[10px] sm:text-xs font-heading font-black px-3 sm:px-4 py-2 rounded-base mb-6 border-2 border-border shadow-[3px_3px_0px_0px_#000] text-center">
             <TrendingUp className="w-4 h-4" />
             OVER 500,000 STUDENTS ALREADY LEARNING
           </div>

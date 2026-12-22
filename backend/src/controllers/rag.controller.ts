@@ -119,7 +119,7 @@ export const getChatHistory = asyncHandler(
       userId: new mongoose.Types.ObjectId(userId),
       courseId: new mongoose.Types.ObjectId(courseId),
       lectureId: new mongoose.Types.ObjectId(lectureId),
-    }).sort({ createdAt: 1 });
+    }).sort({ createdAt: 1, _id: 1 });
 
     // Save to cache for next time
     await saveChatMessagesToCache(userId, courseId, lectureId, messages);
